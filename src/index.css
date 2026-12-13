@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-ink: #0a0e14;
+  --color-panel: #10161f;
+  --color-line: #1d2733;
+  --color-k8s: #326ce5;
+  --color-gold: #f4b400;
+  --color-teal: #2dd4bf;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--color-ink);
+  color: #e6edf3;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-teal) 35%, transparent);
+}
+
+/* Focus: visible, themed, never removed. */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Scrollbars that belong to the page, not the browser default. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3644 transparent;
+}
+
+/* The pod field behind the hero glass: one quiet dot grid, no image. */
+.pod-field {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.5) 1px, transparent 0);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(70% 70% at 50% 45%, #000 30%, transparent 100%);
+}
+
+/* The admission request crossing the path in the hero band. */
+@keyframes trace-travel {
+  0% { left: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.trace-pulse {
+  animation: trace-travel 5.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-pulse { animation: none; left: 45%; opacity: 0.8; }
+}
+
+/* Reveal-on-scroll, native: scroll-driven animation where supported, otherwise the
+   content is simply there. No observer, no JS, nothing left invisible. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 6% cover 26%;
+    }
+  }
+}
