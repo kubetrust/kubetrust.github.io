@@ -21,11 +21,21 @@ export default function DashboardProof() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Dashboard pages">
-          {SCREENSHOTS.map((s) => (
+          {SCREENSHOTS.map((s, i) => (
             <button
               key={s.key}
+              id={`tab-${s.key}`}
               role="tab"
               aria-selected={tab === s.key}
+              aria-controls="dashboard-shot"
+              tabIndex={tab === s.key ? 0 : -1}
+              onKeyDown={(e) => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+                e.preventDefault()
+                const next = SCREENSHOTS[(i + (e.key === 'ArrowRight' ? 1 : SCREENSHOTS.length - 1)) % SCREENSHOTS.length]
+                setTab(next.key)
+                document.getElementById(`tab-${next.key}`)?.focus()
+              }}
               onClick={() => setTab(s.key)}
               className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
                 tab === s.key
@@ -46,11 +56,14 @@ export default function DashboardProof() {
             <span className="size-2.5 rounded-full bg-[#ff5f57]" />
             <span className="size-2.5 rounded-full bg-[#febc2e]" />
             <span className="size-2.5 rounded-full bg-[#28c840]" />
-            <span className="ml-3 truncate font-mono text-[11.5px] text-slate-400">
+            <span className="ml-3 truncate font-mono text-[12px] text-slate-400">
               localhost:18080/{tab === 'overview' ? '' : tab}
             </span>
           </div>
           <img
+            id="dashboard-shot"
+            role="tabpanel"
+            aria-labelledby={`tab-${tab}`}
             key={tab}
             src={`./shots/dark-${tab}.webp`}
             alt={`kubetrust dashboard, ${active.title} page: ${active.caption}`}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassStyles } from '@/components/liquid-glass'
+import { GlassStyles } from '@/components/liquid-glass'
 import { LogoMark, GitHubIcon } from '@/lib/icons'
 import { REPO_URL } from '@/lib/content'
 import HeroTrace from '@/sections/HeroTrace'
@@ -31,9 +31,9 @@ function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center px-5">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="kubetrust home">
-          <LogoMark className="size-8" />
-          <span className="text-[17px] font-semibold tracking-tight text-white">kubetrust</span>
+        <a href="#top" className="flex items-center gap-2" aria-label="kubetrust home">
+          <LogoMark className="size-7 opacity-90" />
+          <span className="text-[20px] font-semibold tracking-[-0.04em] text-white">kubetrust</span>
         </a>
         <nav className="ml-8 hidden items-center gap-1 md:flex" aria-label="Main">
           {NAV.map((n) => (
@@ -47,13 +47,15 @@ function Header() {
           ))}
         </nav>
         <div className="ml-auto flex items-center">
-          <GlassButtonGroup aria-label="Repository">
-            <GlassButtonGroupItem className="sm:[--glass-open:1]" reveal="GitHub">
-              <a href={REPO_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2">
-                <GitHubIcon className="size-4" />
-              </a>
-            </GlassButtonGroupItem>
-          </GlassButtonGroup>
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <GitHubIcon className="size-4" />
+            GitHub
+          </a>
         </div>
       </div>
     </header>
@@ -66,7 +68,28 @@ export default function App() {
   return (
     <div id="top" className="relative min-h-screen overflow-x-clip bg-ink text-slate-200">
       <GlassStyles />
+      <a
+        href="#dashboard"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white focus:outline focus:outline-2 focus:outline-teal"
+      >
+        Skip to content
+      </a>
       <Header />
+
+      <nav
+        className="fixed inset-x-0 top-16 z-40 flex items-center gap-1 overflow-x-auto border-b border-line bg-ink/90 px-4 py-1.5 backdrop-blur-md md:hidden"
+        aria-label="Sections"
+      >
+        {NAV.map((n) => (
+          <a
+            key={n.href}
+            href={n.href}
+            className="shrink-0 rounded-lg px-3 py-1 text-[13px] text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            {n.label}
+          </a>
+        ))}
+      </nav>
 
       <main>
         <HeroTrace />

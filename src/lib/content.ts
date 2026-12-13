@@ -4,6 +4,10 @@ helm repo update`
 export const HELM_INSTALL = `helm install kubetrust kubetrust/kubetrust \\
   --namespace kubetrust-system --create-namespace`
 
+/** The hero CTA copies both steps: the one-liner alone fails on a fresh cluster. */
+export const HELM_FULL = `${HELM_REPO}
+${HELM_INSTALL}`
+
 export const ENABLE_NS = `kubectl label namespace production kubetrust=enabled`
 
 export const VERIFY = `kubectl get pods -n kubetrust-system`
@@ -18,7 +22,7 @@ export const FEATURES = [
   },
   {
     title: "Rotation without downtime",
-    body: "CA certificates rotate through trust-manager's Bundle CRD. Pods pick up the new bundle on restart. No image rebuilds, no application outage.",
+    body: "CA certificates rotate through trust-manager's Bundle CRD. New pods mount the current bundle at admission; running pods pick up changes on restart. No image rebuilds, no application outage.",
     icon: "rotate",
   },
   {

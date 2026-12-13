@@ -73,7 +73,11 @@ export default function Architecture({
           <div className="rounded-[20px] bg-[#eef2f8] p-3 sm:p-5">
             <img
               src="./media/architecture.svg"
-              alt="Custom CA Secret and System CAs feed a trust-manager Bundle, which produces a ConfigMap; the kubetrust webhook then mounts that ConfigMap into labeled pods."
+              alt={
+                mode === 'webhook'
+                  ? 'Custom CA Secret and System CAs feed a trust-manager Bundle, which produces a ConfigMap; the kubetrust webhook then mounts that ConfigMap into labeled pods.'
+                  : 'The same Bundle and ConfigMap feed a MutatingAdmissionPolicy evaluated by the API server, which mutates labeled pods in-process without a TLS round trip.'
+              }
               className="w-full"
             />
           </div>

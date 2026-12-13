@@ -1,5 +1,5 @@
 import { GlassCard, GlassButton, GlassActionButton } from '@/components/liquid-glass'
-import { HELM_INSTALL, REPO_URL } from '@/lib/content'
+import { HELM_FULL, REPO_URL } from '@/lib/content'
 
 const STOPS = [
   { name: 'namespace', detail: 'kubetrust=enabled' },
@@ -23,7 +23,7 @@ async function copy(text: string) {
  */
 export default function HeroTrace() {
   return (
-    <section className="relative overflow-hidden pt-24">
+    <section className="relative overflow-hidden pt-28 md:pt-24">
       <div className="mx-auto w-full max-w-6xl px-5">
         <h1 className="max-w-3xl text-[clamp(2.2rem,4.4vw,3.6rem)] font-semibold leading-[1.03] tracking-[-0.032em] text-white">
           Your CA rotates.
@@ -37,7 +37,7 @@ export default function HeroTrace() {
         <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-4">
           <GlassActionButton
             size="lg"
-            onAction={() => copy(HELM_INSTALL)}
+            onAction={() => copy(HELM_FULL)}
             successLabel="Copied"
             pendingLabel="Copying"
             resetAfter={2400}
@@ -60,22 +60,16 @@ export default function HeroTrace() {
 
       {/* The product as the field: the dashboard screenshot, full bleed in the band. */}
       <div className="relative mx-auto mt-9 w-full max-w-[1400px] px-3 sm:px-6">
-        <div className="relative overflow-hidden rounded-[26px] border border-white/10 bg-panel shadow-[0_50px_120px_-40px_rgba(50,108,229,0.5)] sm:rounded-[34px]">
+        <div className="relative overflow-hidden rounded-[26px] border border-white/10 bg-panel sm:rounded-[34px]">
           <img
             src="./shots/dark-overview.webp"
             alt=""
             aria-hidden
             width={1600}
             height={1000}
-            className="h-[380px] w-full object-cover object-top sm:h-[430px]"
+            className="h-auto w-full sm:h-[430px] sm:object-cover sm:object-top"
           />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#070b11] via-[#070b11]/35 to-transparent" />
-          {/* A real light table under the glass: the band's own glow, so the card refracts
-              something instead of sitting on black. */}
-          <div
-            aria-hidden
-            className="absolute inset-x-0 bottom-0 h-[300px] bg-[radial-gradient(70%_120%_at_28%_100%,rgba(45,212,191,0.55),transparent_60%),radial-gradient(60%_120%_at_72%_100%,rgba(50,108,229,0.85),transparent_65%),radial-gradient(45%_90%_at_50%_100%,rgba(244,180,0,0.35),transparent_70%)] blur-[2px]"
-          />
 
           <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-5">
             <GlassCard className="px-3 py-3 sm:px-5" tint={0.5} blur={10} live>
@@ -90,10 +84,10 @@ export default function HeroTrace() {
                         {i + 1}
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate font-mono text-[10.5px] font-medium text-white sm:text-[12.5px]">
+                        <span className="block truncate font-mono text-[11px] font-medium text-white sm:text-[12.5px]">
                           {stop.name}
                         </span>
-                        <span className="hidden truncate text-[10.5px] text-slate-400 sm:block">{stop.detail}</span>
+                        <span className="hidden truncate text-[11px] text-slate-400 sm:block">{stop.detail}</span>
                       </span>
                     </li>
                   ))}
@@ -105,7 +99,7 @@ export default function HeroTrace() {
             </GlassCard>
           </div>
         </div>
-        <p className="mt-3 text-center font-mono text-[11.5px] text-slate-400">
+        <p className="mt-3 text-center font-mono text-[12px] text-slate-400">
           chart 2.0.0 · app 2.0.0 · Apache-2.0 · engines: webhook or MutatingAdmissionPolicy
         </p>
       </div>
